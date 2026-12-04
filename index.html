@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>शुद्ध मखाना (फॉक्स नट) - पोषण, लाभ और उत्पाद</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans Devanagari', 'Segoe UI', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* पूरे पेज के बैकग्राउंड में आपकी मखाने की इमेज */
+        body {
+            background-image: linear-gradient(rgba(244, 248, 244, 0.65), rgba(244, 248, 244, 0.72)), 
+                              url('Image/1761636368837.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #2c3e50;
+            line-height: 1.7;
+        }
+
+        /* नेविगेशन बार */
+        nav {
+            background: rgba(27, 94, 32, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 0.8rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        nav .logo {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.3rem;
+            text-decoration: none;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            margin: 0;
+        }
+        nav a {
+            color: #e8f5e9;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #ffca28;
+        }
+
+        /* हीरो हेडर (Left और Right इमेज के साथ) */
+        header {
+            background-image: linear-gradient(rgba(20, 65, 25, 0.72), rgba(46, 125, 50, 0.78)), 
+                              url('Image/1761636368837.png');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 2rem 1.5rem;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .hero-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        /* बाईं और दाईं ओर की गोल इमेज */
+        .hero-side-img {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ffca28;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-side-img:hover {
+            transform: scale(1.06) rotate(3deg);
+        }
+
+        .hero-content {
+            text-align: center;
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 2.1rem;
+            margin-bottom: 0.6rem;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        }
+
+        .hero-content p {
+            font-size: 1.05rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto 1.2rem auto;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: #ffca28;
+            color: #1b5e20;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .cta-btn:hover {
+            background-color: #ffd54f;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 2.5rem auto;
+            padding: 0 1.2rem;
+        }
+
+        /* कार्ड स्टाइल */
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(6px);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(27, 94, 32, 0.15);
+        }
+
+        /* कॉफ़ी कलर हेडिंग */
+        h2 {
+            color: #4e342e;
+            margin-bottom: 1.2rem;
+            font-size: 1.6rem;
+            border-bottom: 2px solid #d7ccc8;
+            padding-bottom: 0.6rem;
+        }
+
+        /* पोषण ग्रिड */
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+        .nutrient-box {
+            background: linear-gradient(180deg, #f1f8e9 0%, #e8f5e9 100%);
+            padding: 1.2rem 0.8rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #c8e6c9;
+            transition: transform 0.2s;
+        }
+        .nutrient-box:hover {
+            transform: scale(1.04);
+        }
+        .nutrient-box strong {
+            display: block;
+            font-size: 1.4rem;
+            color: #1b5e20;
+            margin-bottom: 0.2rem;
+        }
+
+        /* लाभ सूची */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            list-style: none;
+            margin-left: 0;
+        }
+        .benefits-grid li {
+            background: #f9fbf9;
+            padding: 1rem 1.2rem;
+            border-radius: 10px;
+            border-left: 4px solid #2e7d32;
+        }
+
+        /* उत्पाद कार्ड */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .product-item {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            background: #fff;
+            transition: border-color 0.3s;
+        }
+        .product-item:hover {
+            border-color: #2e7d32;
+        }
+        .product-icon {
+            font-size: 3rem;
+            margin-bottom: 0.8rem;
+        }
+        .product-item h3 {
+            color: #4e342e;
+            margin-bottom: 0.5rem;
+        }
+        .price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1b5e20;
+            margin: 0.8rem 0;
+        }
+
+        /* संपर्क फ़ॉर्म */
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 0.9rem;
+            margin-bottom: 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: #2e7d32;
+        }
+        .contact-form button {
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        .contact-form button:hover {
+            background-color: #1b5e20;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: rgba(27, 38, 29, 0.95);
+            color: #b0bec5;
+            margin-top: 3rem;
+        }
+
+        /* मोबाइल स्क्रीन के लिए रेस्पॉन्सिव एडजस्टमेंट */
+        @media (max-width: 768px) {
+            .hero-wrapper {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero-side-img {
+                width: 120px;
+                height: 120px;
+            }
+            .hero-content h1 { font-size: 1.75rem; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">🌿 शुद्ध मखाना</a>
+        <ul>
+            <li><a href="#about">परिचय</a></li>
+            <li><a href="#nutrition">पोषण</a></li>
+            <li><a href="#benefits">स्वास्थ्य लाभ</a></li>
+            <li><a href="#products">उत्पाद</a></li>
+            <li><a href="#contact">संपर्क करें</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div class="hero-wrapper">
+            <!-- बाईं तरफ की इमेज -->
+            <img src="Image/Pop.jpg" alt="शुद्ध रॉ मखाना" class="hero-side-img">
+            
+            <!-- बीच का मुख्य टेक्स्ट -->
+            <div class="hero-content">
+                <h1>शुद्ध और पौष्टिक मखाना (फॉक्स नट)</h1>
+                <p>प्रकृति के शांत तालाबों से सीधे आपकी थाली तक — स्वास्थ्य, कुरकुरे स्वाद और संपूर्ण पोषण का बेहतरीन संगम</p>
+                <a href="#products" class="cta-btn">उत्पाद देखें</a>
+            </div>
+
+            <!-- दाईं तरफ की इमेज -->
+            <img src="Image/Pop Masala.jpg" alt="मसालेदार रोस्टेड मखाना" class="hero-side-img">
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- 1. परिचय कार्ड -->
+        <div class="card" id="about">
+            <h2>🌱 मखाना (फॉक्स नट) क्या है?</h2>
+            <p>शांत तालाबों में खिलने वाले कमल के जलीय पौधों के बीजों को भूनकर कुरकुरे मखाने तैयार किए जाते हैं। मखाना एक प्राचीन प्राकृतिक <strong>सुपरफूड</strong> है, जो प्रोटीन, फाइबर, अमीनो एसिड और आवश्यक खनिजों से भरपूर होता है। कम वसा और हल्का होने के कारण यह हर उम्र के लोगों के लिए एक आदर्श और स्वास्थ्यवर्धक स्नैक है।</p>
+        </div>
+
+        <div class="card" id="nutrition">
+            <h2>📊 पोषण मूल्य (प्रति 100 ग्राम)</h2>
+            <div class="nutrition-grid">
+                <div class="nutrient-box"><strong>347 kcal</strong>कैलोरी</div>
+                <div class="nutrient-box"><strong>9.7g</strong>प्रोटीन</div>
+                <div class="nutrient-box"><strong>14.5g</strong>फाइबर</div>
+                <div class="nutrient-box"><strong>0.1g</strong>वसा (Fat)</div>
+                <div class="nutrient-box"><strong>500mg</strong>पोटेशियम</div>
+                <div class="nutrient-box"><strong>60mg</strong>कैल्शियम</div>
+            </div>
+        </div>
+
+        <div class="card" id="benefits">
+            <h2>💚 मखाना खाने के मुख्य लाभ</h2>
+            <ul class="benefits-grid">
+                <li><strong>❤️ हृदय स्वास्थ्य:</strong> कम सोडियम और उच्च पोटेशियम रक्तचाप (BP) को नियंत्रित रखने में मदद करते हैं।</li>
+                <li><strong>⚖️ वजन नियंत्रण:</strong> उच्च फाइबर और प्रोटीन लंबे समय तक पेट भरा रखते हैं, जिससे अतिरिक्त भूख नहीं लगती।</li>
+                <li><strong>🦴 मजबूत हड्डियां:</strong> कैल्शियम और मैग्नीशियम हड्डियों को मजबूती प्रदान करते हैं।</li>
+                <li><strong>🥗 मधुमेह के लिए उत्तम:</strong> इसका कम ग्लाइसेमिक इंडेक्स ब्लड शुगर को स्थिर रखता है।</li>
+                <li><strong>🫄 गर्भावस्था के लिए अच्छा:</strong> ऊर्जा, प्रोटीन और आवश्यक खनिज गर्भावस्था के लिए बिल्कुल सही हैं, इसलिए मखाना गर्भावस्था के दौरान एनीमिया यह 100% एक सेब-प्रतिदिन उपाय है।</li>
+                <li><strong>🛡️ प्रतिरक्षा प्रणाली को मजबूत करता है:</strong> मखाना ताकत देता है प्रतिरक्षा प्रणाली और यह शरीर के लिए सामान्य रूप से लाभकारी है क्योंकि इसमें मैग्नीशियम,जिंक और पोटेशियम होता है।</li>
+                <li><strong>🩸 महिलाओं में हार्मोनल संतुल:</strong> पारंपरिक चिकित्सा की बात करें तो मखाना उन जड़ी-बूटियों में से एक है जो हार्मोनल असंतुलन को दूर करने में कारगर साबित हुई है। यह बहुत कारगर है, खासकर मासिक धर्म और रजोनिवृत्ति के दौरान।</li>
+<li><strong>😴 अनिद्रा प्रबंधन में मदद करता है:</strong> मखाना अपने मैग्नीशियम के कारण विश्राम और नींद में सुधार से जुड़ा हुआ है, यही कारण है कि यह शरीर को शांत कर सकता है।</li>
+
+
+                
+              
+
+
