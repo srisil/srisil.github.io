@@ -309,12 +309,10 @@
             <li><a href="#contact">संपर्क करें</a></li>
 
 <li>
-  <button id="custom-lang-btn" onclick="toggleGoogleTranslate()" style="cursor:pointer; display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:20px; border:1.5px solid #2e7d32; background:#ffffff; color:#2e7d32; font-weight:bold; font-size:14px;">
-    <span>🌐</span>
-    <span id="custom-lang-text">English</span>
-  </button>
+  <a href="javascript:void(0);" onclick="toggleGoogleTranslate()" style="cursor:pointer;">
+    🌐 <span id="custom-lang-text">English</span>
+  </a>
 </li>
-
         </ul>
     </nav>
 
@@ -370,14 +368,15 @@
 </ul>
 </section>
 
-<div id="google_translate_element" style="position:fixed; top:-9999px; left:-9999px;"></div>
+<div id="google_translate_element" style="position:fixed; bottom:0; right:0; opacity:0; pointer-events:none;"></div>
 
 <style>
-  .goog-te-banner-frame, .VIpgJd-ZVi9od-ORHb-OEVmcd, #goog-gt-tt, .goog-te-balloon-frame, .skiptranslate {
+  .goog-te-banner-frame.skiptranslate, .VIpgJd-ZVi9od-ORHb-OEVmcd, #goog-gt-tt, .goog-te-balloon-frame {
     display: none !important;
   }
   body {
     top: 0px !important;
+    position: static !important;
   }
 </style>
 
@@ -406,15 +405,21 @@
         if (btnText) btnText.innerText = 'English';
         isEnglish = false;
       }
-      combo.dispatchEvent(new Event('change'));
+      combo.dispatchEvent(new Event('change', { bubbles: true }));
     } else {
-      // बिना किसी अलर्ट के 500ms बाद अपने आप दोबारा कोशिश करेगा
-      setTimeout(toggleGoogleTranslate, 500);
+      setTimeout(toggleGoogleTranslate, 400);
     }
   }
-</script>
-<script type="text/javascript" src="https://google.com"></script>
 
-</body>
-</html>
+    (function() {
+    var gt = document.createElement('script');
+    gt.type = 'text/javascript';
+    gt.async = true;
+    gt.src = ['https://', 'translate.', 'google.', 'com/translate_a/', 'element.js?cb=googleTranslateElementInit'].join('');
+    document.body.appendChild(gt);
+  })();
+</script>
+
+
+
 
