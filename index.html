@@ -14,16 +14,23 @@
             scroll-behavior: smooth;
         }
 
-        /* पूरे पेज के बैकग्राउंड में आपकी मखाने की इमेज */
         body {
-            background-image: linear-gradient(rgba(244, 248, 244, 0.65), rgba(244, 248, 244, 0.72)), 
-                              url('Image/1761636368837.png');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
+            background-image: 
+                linear-gradient(to bottom, rgba(244, 248, 244, 1) 0%, rgba(244, 248, 244, 0.25) 45%, rgba(244, 248, 244, 0.25) 100%),
+                url('Image/ghat1.jpg'),
+                url('Image/ghat2.jpg'),
+                url('Image/ghat3.jpg'),
+                linear-gradient(rgba(244, 248, 244, 0.65), rgba(244, 248, 244, 0.72)), 
+                url('Image/1761636368837.png');
+            background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+            background-position: bottom center, bottom left, bottom center, bottom right, center, center;
+            background-size: 100% 180px, 33.4% 180px, 33.4% 180px, 33.4% 180px, cover, cover;
+            background-attachment: scroll, scroll, scroll, scroll, fixed, fixed;
+            padding-bottom: 190px;
             color: #2c3e50;
             line-height: 1.7;
         }
+
 
         /* नेविगेशन बार */
         nav {
@@ -300,6 +307,14 @@
             <li><a href="#benefits">स्वास्थ्य लाभ</a></li>
             <li><a href="#products">उत्पाद</a></li>
             <li><a href="#contact">संपर्क करें</a></li>
+
+<li>
+  <button id="custom-lang-btn" onclick="toggleGoogleTranslate()" style="cursor:pointer; display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:20px; border:1.5px solid #2e7d32; background:#ffffff; color:#2e7d32; font-weight:bold; font-size:14px;">
+    <span>🌐</span>
+    <span id="custom-lang-text">English</span>
+  </button>
+</li>
+
         </ul>
     </nav>
 
@@ -347,13 +362,59 @@
                 <li><strong>⚖️ वजन नियंत्रण:</strong> उच्च फाइबर और प्रोटीन लंबे समय तक पेट भरा रखते हैं, जिससे अतिरिक्त भूख नहीं लगती।</li>
                 <li><strong>🦴 मजबूत हड्डियां:</strong> कैल्शियम और मैग्नीशियम हड्डियों को मजबूती प्रदान करते हैं।</li>
                 <li><strong>🥗 मधुमेह के लिए उत्तम:</strong> इसका कम ग्लाइसेमिक इंडेक्स ब्लड शुगर को स्थिर रखता है।</li>
-                <li><strong>🫄 गर्भावस्था के लिए अच्छा:</strong> ऊर्जा, प्रोटीन और आवश्यक खनिज गर्भावस्था के लिए बिल्कुल सही हैं, इसलिए मखाना गर्भावस्था के दौरान एनीमिया यह 100% एक सेब-प्रतिदिन उपाय है।</li>
-                <li><strong>🛡️ प्रतिरक्षा प्रणाली को मजबूत करता है:</strong> मखाना ताकत देता है प्रतिरक्षा प्रणाली और यह शरीर के लिए सामान्य रूप से लाभकारी है क्योंकि इसमें मैग्नीशियम,जिंक और पोटेशियम होता है।</li>
+                <li><strong>🫄 गर्भावस्था के लिए अच्छा:</strong> ऊर्जा, प्रोटीन और आवश्यक खनिज गर्भावस्था के लिए बिल्कुल सही हैं, इसलिए मखाना खाना गर्भावस्था के दौरान आम तौर पर सुरक्षित और बहुत फायदेमंद होता है।</li>
+                <li><strong>🛡️ प्रतिरक्षा प्रणाली को मजबूत करता है:</strong> मखाना ताकत देता है प्रतिरक्षा प्रणाली को और प्रतिरक्षा प्रणाली शरीर को मजबूत बनाता है।</li>
                 <li><strong>🩸 महिलाओं में हार्मोनल संतुल:</strong> पारंपरिक चिकित्सा की बात करें तो मखाना उन जड़ी-बूटियों में से एक है जो हार्मोनल असंतुलन को दूर करने में कारगर साबित हुई है। यह बहुत कारगर है, खासकर मासिक धर्म और रजोनिवृत्ति के दौरान।</li>
 <li><strong>😴 अनिद्रा प्रबंधन में मदद करता है:</strong> मखाना अपने मैग्नीशियम के कारण विश्राम और नींद में सुधार से जुड़ा हुआ है, यही कारण है कि यह शरीर को शांत कर सकता है।</li>
 
+</ul>
+</section>
 
-                
-              
+<div id="google_translate_element" style="position:fixed; top:-9999px; left:-9999px;"></div>
 
+<style>
+  .goog-te-banner-frame, .VIpgJd-ZVi9od-ORHb-OEVmcd, #goog-gt-tt, .goog-te-balloon-frame, .skiptranslate {
+    display: none !important;
+  }
+  body {
+    top: 0px !important;
+  }
+</style>
+
+<script type="text/javascript">
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+      pageLanguage: 'hi',
+      includedLanguages: 'en,hi',
+      autoDisplay: false
+    }, 'google_translate_element');
+  }
+
+  let isEnglish = false;
+
+  function toggleGoogleTranslate() {
+    const combo = document.querySelector('.goog-te-combo');
+    const btnText = document.getElementById('custom-lang-text');
+
+    if (combo) {
+      if (!isEnglish) {
+        combo.value = 'en';
+        if (btnText) btnText.innerText = 'हिंदी';
+        isEnglish = true;
+      } else {
+        combo.value = 'hi';
+        if (btnText) btnText.innerText = 'English';
+        isEnglish = false;
+      }
+      combo.dispatchEvent(new Event('change'));
+    } else {
+      // बिना किसी अलर्ट के 500ms बाद अपने आप दोबारा कोशिश करेगा
+      setTimeout(toggleGoogleTranslate, 500);
+    }
+  }
+</script>
+<script type="text/javascript" src="https://google.com"></script>
+
+</body>
+</html>
 
