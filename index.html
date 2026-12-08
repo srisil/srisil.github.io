@@ -444,35 +444,47 @@
       <h2>📧 संपर्क करें या फीडबैक दें</h2>
       <p>मखाना उत्पादों से जुड़े किसी भी सवाल, ऑर्डर या सुझाव के लिए हमें संदेश भेजें।</p>
       
-      <form action="https://formsubmit.co/sudhanshurai.rai385@gmail.com" method="POST">
-        <div class="form-group">
-          <label for="name">आपका नाम *</label>
-          <input type="text" id="name" name="name" placeholder="अपना पूरा नाम लिखें" required>
-        </div>
+<form id="web3-contact-form" method="POST">
+  <input type="hidden" name="access_key" value="bc1d9b0b-0367-407e-9d00-449ad3c77cf8">
+  <input type="hidden" name="subject" value="Shrishuddha Makhana वेबसाइट से नया संदेश">
 
-        <div class="form-group">
-          <label for="contact-info">मोबाइल नंबर या ईमेल *</label>
-          <input type="text" id="contact-info" name="contact" placeholder="उदा. 9800000000 या email@example.com" required>
-        </div>
+  <div class="form-group">
+    <label for="name">आपका नाम *</label>
+    <input type="text" id="name" name="name" placeholder="अपना पूरा नाम लिखें" required>
+  </div>
 
-        <div class="form-group">
-          <label for="subject">विषय चुनें</label>
-          <select id="subject" name="subject">
-            <option value="Feedback">फीडबैक / सुझाव</option>
-            <option value="Order">उत्पाद ऑर्डर करने के लिए</option>
-            <option value="Inquiry">अन्य जानकारी</option>
-          </select>
-        </div>
+  <div class="form-group">
+    <label for="contact-info">मोबाइल नंबर या ईमेल *</label>
+    <input type="text" id="contact-info" name="contact" placeholder="उदा. 9800000000 या email@example.com" required>
+  </div>
 
-        <div class="form-group">
-          <label for="message">आपका संदेश *</label>
-          <textarea id="message" name="message" rows="4" placeholder="अपना संदेश या फीडबैक यहाँ लिखें..." required></textarea>
-        </div>
+  <div class="form-group">
+    <label for="topic">विषय चुनें</label>
+    <select id="topic" name="topic">
+      <option value="Feedback">फीडबैक / सुझाव</option>
+      <option value="Order">उत्पाद ऑर्डर करने के लिए</option>
+      <option value="Inquiry">अन्य जानकारी</option>
+    </select>
+  </div>
 
-        <button type="submit" class="submit-btn">संदेश भेजें</button>
-      </form>
+  <div class="form-group">
+    <label for="message">आपका संदेश *</label>
+    <textarea id="message" name="message" rows="4" placeholder="अपना संदेश या फीडबैक यहाँ लिखें..." required></textarea>
+  </div>
+
+  <button type="submit" class="submit-btn">संदेश भेजें</button>
+</form>
+
+<script>
+  // लिंक को ऑटो-बदलने से बचाने के लिए सही API URL सेट करना
+  var w1 = 'https://';
+  var w2 = 'api.web3forms';
+  var w3 = '.com/submit';
+  document.getElementById('web3-contact-form').action = w1 + w2 + w3;
+</script>
     </div>
 </section>
+
 
 
 <!-- Google Translate के लिए छिपा हुआ बॉक्स -->
