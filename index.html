@@ -370,7 +370,18 @@
 <body>
 
     <nav>
-        <a href="#" class="logo">🌿 सृसिल मखाना</a>
+   <a href="#" class="logo">
+  🌿 <span class="notranslate" translate="no">
+    <span class="hi-text">सृसिल</span>
+    <span class="en-text">Srisil</span>
+  </span> मखाना
+</a>
+
+<ul>
+  <!-- आपके बाकी मेनू के लिंक यहाँ रहेंगे -->
+</ul>
+
+
         <ul>
             <li><a href="#about">परिचय</a></li>
             <li><a href="#nutrition">पोषण</a></li>
@@ -499,13 +510,21 @@ function googleTranslateElementInit() {
   }, 'google_translate_element');
 }
 
-// पेज की मौजूदा भाषा के हिसाब से बटन का नाम अपडेट करने के लिए
+// पेज की मौजूदा भाषा के हिसाब से बटन और 'सृसिल/Srisil' को अपडेट करने के लिए
 function updateButtonText() {
   var btn = document.getElementById('lang-btn');
   var isEnglish = document.cookie.indexOf('googtrans=/hi/en') !== -1 || document.documentElement.lang === 'en';
+  
   if (btn) {
     btn.innerText = isEnglish ? '🌐 हिंदी' : '🌐 English';
   }
+
+  document.querySelectorAll('.hi-text').forEach(function(el) {
+    el.style.display = isEnglish ? 'none' : 'inline';
+  });
+  document.querySelectorAll('.en-text').forEach(function(el) {
+    el.style.display = isEnglish ? 'inline' : 'none';
+  });
 }
 
 function toggleLanguage() {
@@ -517,15 +536,19 @@ function toggleLanguage() {
     if (isEnglish) {
       select.value = 'hi';
       btn.innerText = '🌐 English';
+      document.querySelectorAll('.hi-text').forEach(function(el) { el.style.display = 'inline'; });
+      document.querySelectorAll('.en-text').forEach(function(el) { el.style.display = 'none'; });
     } else {
       select.value = 'en';
       btn.innerText = '🌐 हिंदी';
+      document.querySelectorAll('.hi-text').forEach(function(el) { el.style.display = 'none'; });
+      document.querySelectorAll('.en-text').forEach(function(el) { el.style.display = 'inline'; });
     }
     select.dispatchEvent(new Event('change'));
   }
 }
 
-// पेज लोड होने पर बटन का सही नाम सेट करें
+// पेज लोड होने पर बटन और नाम का सही रूप सेट करें
 window.addEventListener('load', function() {
   setTimeout(updateButtonText, 500);
 });
@@ -542,7 +565,6 @@ gtScript.src = p1 + p2 + p3 + p4 + p5;
 document.body.appendChild(gtScript);
 </script>
 
-
 <style>
   /* Google Translate की ऊपर वाली पट्टी और पॉप-अप बॉक्स को छिपाने के लिए */
   .VIpgJd-ZVi9od-ORHb-OEVmcd,
@@ -556,9 +578,21 @@ document.body.appendChild(gtScript);
     height: 0 !important;
   }
   
-  body {
+  /* शब्दों पर माउस ले जाने पर नीला हाइलाइट भी बंद करने के लिए */
+  .goog-text-highlight {
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+  
+  html, body {
     top: 0px !important;
+    margin-top: 0px !important;
     position: static !important;
+  }
+
+  /* शुरुआत में अंग्रेजी नाम छिपाने के लिए */
+  .en-text {
+    display: none;
   }
 </style>
 
