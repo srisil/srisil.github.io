@@ -86,22 +86,20 @@
             scroll-behavior: smooth;
         }
 
-        body {
-            background-image: 
-                linear-gradient(to bottom, rgba(244, 248, 244, 1) 0%, rgba(244, 248, 244, 0.25) 45%, rgba(244, 248, 244, 0.25) 100%),
-                url('Image/ghat1.jpg'),
-                url('Image/ghat2.jpg'),
-                url('Image/ghat3.jpg'),
-                linear-gradient(rgba(244, 248, 244, 0.65), rgba(244, 248, 244, 0.72)), 
-                url('Image/1761636368837.png');
-            background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
-            background-position: bottom center, bottom left, bottom center, bottom right, center, center;
-            background-size: 100% 180px, 33.4% 180px, 33.4% 180px, 33.4% 180px, cover, cover;
-            background-attachment: scroll, scroll, scroll, scroll, fixed, fixed;
-            padding-bottom: 190px;
-            color: #2c3e50;
-            line-height: 1.7;
-        }
+       body {
+    top: 0px !important;
+    background-image: 
+        linear-gradient(rgba(244, 248, 244, 0.65), rgba(244, 248, 244, 0.72)), 
+        url('Image/1761636368837.png');
+    background-repeat: no-repeat, no-repeat;
+    background-position: center, center;
+    background-size: cover, cover;
+    background-attachment: fixed, fixed;
+    padding-bottom: 40px;
+    color: #2c3e50;
+    line-height: 1.7;
+}
+
 
 
         /* नेविगेशन बार */
@@ -381,10 +379,9 @@
             <li><a href="#contact">संपर्क करें</a></li>
 
 <li>
-  <a href="javascript:void(0)" onclick="toggleGoogleTranslate()">
-    🌐 <span id="custom-lang-text">English</span>
-  </a>
+  <a href="javascript:void(0)" onclick="toggleLanguage()" id="lang-btn" class="notranslate">🌐 English</a>
 </li>
+
 
 
         </ul>
@@ -412,7 +409,7 @@
         <!-- 1. परिचय कार्ड -->
         <div class="card" id="about">
             <h2>🌱 मखाना (फॉक्स नट) क्या है?</h2>
-            <p>शांत तालाबों में खिलने वाले कमल के जलीय पौधों के बीजों को भूनकर कुरकुरे मखाने तैयार किए जाते हैं। मखाना एक प्राचीन प्राकृतिक <strong>सुपरफूड</strong> है, जो प्रोटीन, फाइबर, अमीनो एसिड और आवश्यक खनिजों से भरपूर होता है। कम वसा और हल्का होने के कारण यह हर उम्र के लोगों के लिए एक आदर्श और स्वास्थ्यवर्धक स्नैक है।</p>
+            <p>मखाना वास्तव में किसी पेड़ पर लगने वाला सूखा मेवा (Dry Fruit) नहीं है, बल्कि यह एक जलीय पौधे 'यूरीएल फेरॉक्स' (Euryale ferox) के खाने योग्य बीज हैं। आम बोलचाल की भाषा में लोग इसे 'कमल के बीज' (Lotus Seeds) भी कहते हैं, हालांकि वनस्पति विज्ञान के अनुसार यह सामान्य कमल से अलग कांटेदार 'वाटर लिली' परिवार का पौधा है। यह मुख्य रूप से भारत (विशेषकर बिहार के मिथिला क्षेत्र), के शांत तालाबों और आर्द्रभूमि (Wetlands) में उगता है। भारत दुनिया का सबसे बड़ा मखाना उत्पादक देश है, और अकेले बिहार में देश का लगभग 85% से 90% मखाना पैदा होता है। इस के बीजों को भूनकर कुरकुरे मखाने तैयार किए जाते हैं। मखाना एक प्राचीन प्राकृतिक <strong>सुपरफूड</strong> है, जो प्रोटीन, फाइबर, अमीनो एसिड और आवश्यक खनिजों से भरपूर होता है। कम वसा और हल्का होने के कारण यह हर उम्र के लोगों के लिए एक आदर्श और स्वास्थ्यवर्धक स्नैक है।</p>
         </div>
 
         <div class="card" id="nutrition">
@@ -442,13 +439,11 @@
 <li><strong>😴 अनिद्रा प्रबंधन में मदद करता है:</strong> मखाना अपने मैगनीशियम के कारण विश्राम और नींद में सुधार से जुड़ा हुआ है, यही कारण है कि यह शरीर को शांत कर सकता है।</li>
 </div>
 
-
 <section id="contact" class="contact-section">
     <div class="contact-container">
       <h2>📧 संपर्क करें या फीडबैक दें</h2>
       <p>मखाना उत्पादों से जुड़े किसी भी सवाल, ऑर्डर या सुझाव के लिए हमें संदेश भेजें।</p>
       
-      <!-- नीचे 'आपका_ईमेल@gmail.com' की जगह अपना असली ईमेल लिखें -->
       <form action="https://formsubmit.co/sudhanshurai.rai385@gmail.com" method="POST">
         <div class="form-group">
           <label for="name">आपका नाम *</label>
@@ -477,9 +472,81 @@
         <button type="submit" class="submit-btn">संदेश भेजें</button>
       </form>
     </div>
-  </section>
+</section>
 
+
+<!-- Google Translate के लिए छिपा हुआ बॉक्स -->
+<div id="google_translate_element" style="display:none;"></div>
+
+<script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'hi',
+    includedLanguages: 'en,hi',
+    autoDisplay: false
+  }, 'google_translate_element');
+}
+
+// पेज की मौजूदा भाषा के हिसाब से बटन का नाम अपडेट करने के लिए
+function updateButtonText() {
+  var btn = document.getElementById('lang-btn');
+  var isEnglish = document.cookie.indexOf('googtrans=/hi/en') !== -1 || document.documentElement.lang === 'en';
+  if (btn) {
+    btn.innerText = isEnglish ? '🌐 हिंदी' : '🌐 English';
+  }
+}
+
+function toggleLanguage() {
+  var select = document.querySelector('select.goog-te-combo');
+  var btn = document.getElementById('lang-btn');
+  var isEnglish = document.cookie.indexOf('googtrans=/hi/en') !== -1 || document.documentElement.lang === 'en';
+
+  if (select) {
+    if (isEnglish) {
+      select.value = 'hi';
+      btn.innerText = '🌐 English';
+    } else {
+      select.value = 'en';
+      btn.innerText = '🌐 हिंदी';
+    }
+    select.dispatchEvent(new Event('change'));
+  }
+}
+
+// पेज लोड होने पर बटन का सही नाम सेट करें
+window.addEventListener('load', function() {
+  setTimeout(updateButtonText, 500);
+});
+
+var p1 = 'https://';
+var p2 = 'translate.';
+var p3 = 'google';
+var p4 = '.com/';
+var p5 = 'translate_a/element.js?cb=googleTranslateElementInit';
+
+var gtScript = document.createElement('script');
+gtScript.type = 'text/javascript';
+gtScript.src = p1 + p2 + p3 + p4 + p5;
+document.body.appendChild(gtScript);
+</script>
+
+
+<style>
+  /* Google Translate की ऊपर वाली पट्टी को पूरी तरह छिपाने के लिए */
+  .VIpgJd-ZVi9od-ORHb-OEVmcd,
+  .goog-te-banner-frame.skiptranslate, 
+  .goog-te-gadget-icon,
+  iframe.skiptranslate {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+  }
+  
+  body {
+    top: 0px !important;
+    position: static !important;
+  }
+</style>
 
 </body>
 </html>
-
