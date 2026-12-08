@@ -3,9 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>शुद्ध मखाना (फॉक्स नट) - पोषण, लाभ और उत्पाद</title>
+    <title>श्रीशुद्ध मखाना (फॉक्स नट) - पोषण, लाभ और उत्पाद</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
+.contact-section {
+  background-color: #f4f9f4; /* हल्का हरा बैकग्राउंड */
+  padding: 40px 20px;
+  margin-top: 40px;
+  border-top: 2px solid #2e7d32;
+}
+
+.contact-container {
+  max-width: 600px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.contact-container h2 {
+  color: #2e7d32;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.contact-container p {
+  text-align: center;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #2e7d32;
+  outline: none;
+}
+
+.submit-btn {
+  width: 100%;
+  background-color: #2e7d32;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  font-size: 18px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.submit-btn:hover {
+  background-color: #1b5e20;
+}
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -300,7 +372,7 @@
 <body>
 
     <nav>
-        <a href="#" class="logo">🌿 शुद्ध मखाना</a>
+        <a href="#" class="logo">🌿 श्रीसिल मखाना</a>
         <ul>
             <li><a href="#about">परिचय</a></li>
             <li><a href="#nutrition">पोषण</a></li>
@@ -309,11 +381,11 @@
             <li><a href="#contact">संपर्क करें</a></li>
 
 <li>
-  <button id="custom-lang-btn" onclick="toggleGoogleTranslate()" style="cursor:pointer; display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:20px; border:1.5px solid #2e7d32; background:#ffffff; color:#2e7d32; font-weight:bold; font-size:14px;">
-    <span>🌐</span>
-    <span id="custom-lang-text">English</span>
-  </button>
+  <a href="javascript:void(0)" onclick="toggleGoogleTranslate()">
+    🌐 <span id="custom-lang-text">English</span>
+  </a>
 </li>
+
 
         </ul>
     </nav>
@@ -346,12 +418,14 @@
         <div class="card" id="nutrition">
             <h2>📊 पोषण मूल्य (प्रति 100 ग्राम)</h2>
             <div class="nutrition-grid">
-                <div class="nutrient-box"><strong>347 kcal</strong>कैलोरी</div>
-                <div class="nutrient-box"><strong>9.7g</strong>प्रोटीन</div>
-                <div class="nutrient-box"><strong>14.5g</strong>फाइबर</div>
-                <div class="nutrient-box"><strong>0.1g</strong>वसा (Fat)</div>
-                <div class="nutrient-box"><strong>500mg</strong>पोटेशियम</div>
-                <div class="nutrient-box"><strong>60mg</strong>कैल्शियम</div>
+                <div class="nutrient-box"><strong>360 kcal</strong>कैलोरी</div>
+                <div class="nutrient-box"><strong>9.7 g</strong>प्रोटीन</div>
+                <div class="nutrient-box"><strong>14.5 g</strong>फाइबर</div>
+                <div class="nutrient-box"><strong>0.1 g</strong>वसा (Fat)</div>
+                <div class="nutrient-box"><strong>500 mg</strong>पोटेशियम</div>
+                <div class="nutrient-box"><strong>9 mg</strong>सोडियम</div>
+                <div class="nutrient-box"><strong>60 mg</strong>कैल्शियम</div>  
+                <div class="nutrient-box"><strong>221 mg</strong>मैगनीशियम</div> 
             </div>
         </div>
 
@@ -365,53 +439,46 @@
                 <li><strong>🫄 गर्भावस्था के लिए अच्छा:</strong> ऊर्जा, प्रोटीन और आवश्यक खनिज गर्भावस्था के लिए बिल्कुल सही हैं, इसलिए मखाना खाना गर्भावस्था के दौरान आम तौर पर सुरक्षित और बहुत फायदेमंद होता है।</li>
                 <li><strong>🛡️ प्रतिरक्षा प्रणाली को मजबूत करता है:</strong> मखाना ताकत देता है प्रतिरक्षा प्रणाली को और प्रतिरक्षा प्रणाली शरीर को मजबूत बनाता है।</li>
                 <li><strong>🩸 महिलाओं में हार्मोनल संतुल:</strong> पारंपरिक चिकित्सा की बात करें तो मखाना उन जड़ी-बूटियों में से एक है जो हार्मोनल असंतुलन को दूर करने में कारगर साबित हुई है। यह बहुत कारगर है, खासकर मासिक धर्म और रजोनिवृत्ति के दौरान।</li>
-<li><strong>😴 अनिद्रा प्रबंधन में मदद करता है:</strong> मखाना अपने मैग्नीशियम के कारण विश्राम और नींद में सुधार से जुड़ा हुआ है, यही कारण है कि यह शरीर को शांत कर सकता है।</li>
+<li><strong>😴 अनिद्रा प्रबंधन में मदद करता है:</strong> मखाना अपने मैगनीशियम के कारण विश्राम और नींद में सुधार से जुड़ा हुआ है, यही कारण है कि यह शरीर को शांत कर सकता है।</li>
+</div>
 
-</ul>
-</section>
 
-<div id="google_translate_element" style="position:fixed; top:-9999px; left:-9999px;"></div>
+<section id="contact" class="contact-section">
+    <div class="contact-container">
+      <h2>📧 संपर्क करें या फीडबैक दें</h2>
+      <p>मखाना उत्पादों से जुड़े किसी भी सवाल, ऑर्डर या सुझाव के लिए हमें संदेश भेजें।</p>
+      
+      <!-- नीचे 'आपका_ईमेल@gmail.com' की जगह अपना असली ईमेल लिखें -->
+      <form action="https://formsubmit.co/sudhanshurai.rai385@gmail.com" method="POST">
+        <div class="form-group">
+          <label for="name">आपका नाम *</label>
+          <input type="text" id="name" name="name" placeholder="अपना पूरा नाम लिखें" required>
+        </div>
 
-<style>
-  .goog-te-banner-frame, .VIpgJd-ZVi9od-ORHb-OEVmcd, #goog-gt-tt, .goog-te-balloon-frame {
-    display: none !important;
-  }
-  body {
-    top: 0px !important;
-  }
-</style>
+        <div class="form-group">
+          <label for="contact-info">मोबाइल नंबर या ईमेल *</label>
+          <input type="text" id="contact-info" name="contact" placeholder="उदा. 9800000000 या email@example.com" required>
+        </div>
 
-<script type="text/javascript">
-  function googleTranslateElementInit() {
-    new google.translate.TranslateElement({
-      pageLanguage: 'hi',
-      includedLanguages: 'en,hi',
-      autoDisplay: false
-    }, 'google_translate_element');
-  }
+        <div class="form-group">
+          <label for="subject">विषय चुनें</label>
+          <select id="subject" name="subject">
+            <option value="Feedback">फीडबैक / सुझाव</option>
+            <option value="Order">उत्पाद ऑर्डर करने के लिए</option>
+            <option value="Inquiry">अन्य जानकारी</option>
+          </select>
+        </div>
 
-  let isEnglish = false;
+        <div class="form-group">
+          <label for="message">आपका संदेश *</label>
+          <textarea id="message" name="message" rows="4" placeholder="अपना संदेश या फीडबैक यहाँ लिखें..." required></textarea>
+        </div>
 
-  function toggleGoogleTranslate() {
-    const combo = document.querySelector('.goog-te-combo');
-    const btnText = document.getElementById('custom-lang-text');
+        <button type="submit" class="submit-btn">संदेश भेजें</button>
+      </form>
+    </div>
+  </section>
 
-    if (combo) {
-      if (!isEnglish) {
-        combo.value = 'en';
-        btnText.innerText = 'हिंदी';
-        isEnglish = true;
-      } else {
-        combo.value = 'hi';
-        btnText.innerText = 'English';
-        isEnglish = false;
-      }
-      combo.dispatchEvent(new Event('change'));
-    } else {
-    
-  }
-</script>
-<script type="text/javascript" src="https://google.com"></script>
 
 </body>
 </html>
