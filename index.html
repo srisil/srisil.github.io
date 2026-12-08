@@ -544,11 +544,13 @@ document.body.appendChild(gtScript);
 
 
 <style>
-  /* Google Translate की ऊपर वाली पट्टी को पूरी तरह छिपाने के लिए */
+  /* Google Translate की ऊपर वाली पट्टी और पॉप-अप बॉक्स को छिपाने के लिए */
   .VIpgJd-ZVi9od-ORHb-OEVmcd,
   .goog-te-banner-frame.skiptranslate, 
   .goog-te-gadget-icon,
-  iframe.skiptranslate {
+  iframe.skiptranslate,
+  #goog-gt-tt,
+  .goog-te-balloon-frame {
     display: none !important;
     visibility: hidden !important;
     height: 0 !important;
